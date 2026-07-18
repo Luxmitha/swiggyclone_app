@@ -1,0 +1,219 @@
+<html>
+<head>
+    <title>Swiggy Clone</title>
+
+    
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body{
+            margin:0;
+            font-family:arial,sans-serif;
+            background-color:white;
+        }
+
+        .navbar{
+            background-color:orange;
+            padding:15px 40px;
+            color:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .search-box input{
+            width:300px;
+            padding:8px;
+            border-radius:4px;
+            border:none;
+        }
+
+        .navbar h1{
+            margin:0;
+        }
+        .login-banner{
+            display: felx;
+            width: 400px;
+            height: 600px;
+            background: white;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: o4px 10px orange;
+
+        }
+        .login-banner h2{
+            text-align: center;
+            margin-bottom: 25px;
+            color: orange;
+        }
+          .login-banner h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:orange;
+        }
+
+        .input-box{
+            margin-bottom:20px;
+        }
+
+        .input-box label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+        }
+
+        .input-box input{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        .login-btn{
+            width:100%;
+            padding:12px;
+            background-color:orange;
+            border:none;
+            color:white;
+            font-size:16px;
+            border-radius:5px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        .login-btn:hover{
+            background-color:darkorange;
+        }
+
+        .signup-btn{
+            width: 100px;
+            padding: 12px;
+            text-align:center;
+            margin-top:15px;
+        }
+
+        .signup-btn a{
+            color:orange;
+            font-weight:bold;
+        }
+
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-weight:bold;
+        }
+
+       
+
+
+    
+        .order-btn{
+            margin-top:10px;
+            display:block;
+            text-align:center;
+            background-color:orange;
+            color:white;
+            padding:8px;
+            border-radius:5px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .footer{
+            background-color:black;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h1>Swiggy</h1>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search restaurants...">
+        </div>
+
+        <div>
+            <a href="https://www.swiggy.com/corporate/">About Swiggy</a>
+            
+        </div>
+    </div>
+    <div class="login-banner">
+        <h2>login</h2>
+        <div class="input-box"><label>email</label>
+        <input type="email" id="email" placeholder="enter your email"></div>
+        <div class="input-box"><label>password</label>
+        <input type="password" id="password" placeholder="enter your password"></div>
+        <button class="login-btn" id="login-btn">login</button>
+        <div class="signup-btn"></div>
+        <a href="#">signup</a>
+    </div>
+
+
+    <div class="section">
+    
+
+    
+    <script>
+        $("#login-btn").click(function(){
+
+    let email = $("#email").val();
+    let password = $("#password").val();
+
+    if(email == "" || password == ""){
+        alert("Please fill all fields");
+    }
+    else{
+        alert("Login Successful");
+        window.location.href = "homeswiggy.html";
+    }
+
+});
+
+        
+        $(".order-btn").click(function(){
+        
+            
+
+            let restaurantName = $(this)
+                .siblings("h3")
+                .text();
+
+            alert("orderd and enjoy");
+        });
+
+
+        
+        $("#searchInput").on("keyup", function(){
+
+            let value = $(this)
+                .val()
+                .toLowerCase();
+
+            $(".card").filter(function(){
+
+                $(this).toggle(
+                    $(this)
+                    .text()
+                    .toLowerCase()
+                    .indexOf(value) > -1
+            );
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
